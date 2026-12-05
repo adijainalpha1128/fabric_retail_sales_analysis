@@ -168,4 +168,4 @@ So, as part of my learning I learnt about how the copy data activity and dataflo
 
 ## 11. About
 
-Built by Aditya Jain · [<LinkedIn URL>](https://www.linkedin.com/in/aditya-jain-50512b173/) · Power BI | Microsoft Fabric | SQL
+Built by Aditya Jain · (https://www.linkedin.com/in/aditya-jain-50512b173/) · Power BI | Microsoft Fabric | SQL
