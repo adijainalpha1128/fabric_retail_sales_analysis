@@ -166,6 +166,7 @@ The dataset itself is not included. Download it from the Kaggle link above.
 ## 10. What I learned
 
 So, as part of my learning I learnt about how the copy data activity and dataflow gen 2 functions and that how we can minimize the risk of errors by adjusting and profiling the data beforehand as we begin linking it in source for copy data activity action. Once we're done with copying we make sure as to what transformations we need to apply in order to present the data in a meaningful manner and that which destination we need to assign it to. The other thing that I learned is types of operation that we can perform using copy data activity and get the desired result. The linking of semantic model and then report creation was another interesting thing to have all the things handy in one place.
+So, as part of my learning I learnt about how the copy data activity and dataflow gen 2 functions and that how we can minimize the risk of errors by adjusting and profiling the data beforehand as we begin linking it in source for copy data activity action. Once we're done with copying we make sure as to what transformations we need to apply in order to present the data in a meaningful manner and that which destination we need to assign it to. The other thing that I learned is types of operation that we can perform using copy data activity and get the desired result. The linking of semantic model and then report creation was another interesting thing to have all the things handy in one place.
 
 ## 11. About
 
