@@ -77,6 +77,12 @@ RETURN DIVIDE ( MAXX ( topRow, [Val] ), [Total_Sales] )
 
 Largest Group Label =
 [Largest Age Group] & " (" & FORMAT ( [Largest Age Group Share], "0%" ) & ")"
+
+Highest Group Color = 
+VAR MaxCustomers =
+    MAXX ( ALLSELECTED ( 'silver_retail_sales'[Age_Group] ), [Total Customers] )
+RETURN
+    IF ( [Total Customers] = MaxCustomers, "#257DE0", "#B4B2A9" )
 ```
 
 The "largest" group here is measured by total sales. Swap `[Total_Sales]` for `[Unique Orders]` if you prefer to rank by order count.
@@ -94,9 +100,8 @@ The "largest" group here is measured by total sales. Swap `[Total_Sales]` for `[
 
 Key findings (fill in from your real report, and delete any you can't support):
 
-- Total unique orders: <number>. Total sales: <number>.
-- Largest age group: <group> (<share>% of sales).
-- <Another observation, for example the top category for that group.>
+- Total unique orders: 1k. Total sales: $545.61k.
+- Largest age group: 45-54 (22% of sales).
 
 > **Note on unique orders:** an order with products in more than one category is counted once in each category, so category-level unique orders add up to more than the overall unique order count. The grand total uses `DISTINCTCOUNT` and shows the correct overall figure.
 
@@ -114,9 +119,8 @@ Key findings (fill in from your real report, and delete any you can't support):
 │   └── report_overview.png
 ├── queries/
 │   ├── Age_Group.pq          # Power Query custom column
-│   └── measures.dax          # DAX measures
-└── report/
-    └── report_export.pdf     # exported report pages
+│└── report/
+    └── Retail_Sales_Analysis.pdf     # exported report pages
 ```
 
 The dataset itself is not included. Download it from the Kaggle link above.
@@ -149,19 +153,19 @@ The dataset itself is not included. Download it from the Kaggle link above.
 - **Problem:** only one table appeared in the Lakehouse after the pipeline ran.
   **Fix:** the Copy activity and the Dataflow were writing to the same table name. I gave them different destination names (bronze and silver).
 - **Problem:** the semantic model contained only the aggregated table that I had created for analysis.
-  **Fix:** <describe what you did, for example: kept the detailed silver table as the model's main table and moved the aggregation into DAX measures.>
-
+  **Fix:** removed the additional query in Dataflow Gen 2 and added the Age_Group column in the silver_retail_sales followed by save, run and close action. Afterwards I edited the table in the sales_model semantic model to reflect the added column.
+  
 ## 9. Limitations and next steps
 
 - The pipeline runs on demand (or on a short test schedule). A production setup would use a proper schedule and failure alerts.
 - Parameters, incremental loading and data-quality checks are not included.
 - Age bands are fixed in the Dataflow. A reference table would make them easier to change.
-- Next step: <for example, add pipeline parameters, a schedule, and a second report page with a trend by month>.
-
+- Next step: To make it refresh every 15 mins we can set up a schedule interval and turn it off when not needed to avoid capacity consumption while we're away. We can add parameters to make the value assignment easier.
+  
 ## 10. What I learned
 
-<Write 2-3 sentences in your own words. For example: what the difference is between a Copy activity and a Dataflow, or what the binary error taught you about file formats.>
+So, as part of my learning I learnt about how the copy data activity and dataflow gen 2 functions and that how we can minimize the risk of errors by adjusting and profiling the data beforehand as we begin linking it in source for copy data activity action. Once we're done with copying we make sure as to what transformations we need to apply in order to present the data in a meaningful manner and that which destination we need to assign it to. The other thing that I learned is types of operation that we can perform using copy data activity and get the desired result. The linking of semantic model and then report creation was another interesting thing to have all the things handy in one place.
 
 ## 11. About
 
-Built by <your name> · <LinkedIn URL> · Power BI | Microsoft Fabric | SQL
+Built by Aditya Jain · [<LinkedIn URL>](https://www.linkedin.com/in/aditya-jain-50512b173/) · Power BI | Microsoft Fabric | SQL
